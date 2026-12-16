@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+@source './';
+
+@theme {
+  --color-ink: #15302a;
+  --color-pine: #123c35;
+  --color-leaf: #1f7a64;
+  --color-mint: #dff0e9;
+  --color-mist: #f1f6f4;
+  --color-line: #d3dfda;
+  --color-muted: #56706a;
+  --color-sun: #f2b544;
+  --color-danger: #b3372b;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-white font-body text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-bold tracking-tight text-balance; }
+  button, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-leaf; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-leaf px-5 py-2.5 font-semibold text-white transition-colors hover:bg-pine disabled:opacity-50; }
+  .btn-quiet, .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold transition-colors hover:border-leaf hover:text-leaf disabled:opacity-50; }
+  .btn-danger { @apply hover:border-danger hover:text-danger; }
+  .input { @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 placeholder:text-muted/70 focus:border-leaf; }
+  .panel { @apply rounded-xl border border-line bg-white; }
+  .link { @apply font-semibold text-leaf underline underline-offset-4 hover:text-pine; }
+}

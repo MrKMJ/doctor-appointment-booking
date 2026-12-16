@@ -1,0 +1,16 @@
+{
+  "name": "doctor-appointment-booking",
+  "private": true,
+  "type": "module",
+  "workspaces": ["backend", "frontend", "admin"],
+  "scripts": {
+    "dev:backend": "npm run dev -w backend",
+    "dev:memory": "npm run dev:memory -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:admin": "npm run dev -w admin",
+    "seed": "npm run seed -w backend",
+    "test": "npm test -w backend",
+    "build": "npm run build -w frontend && npm run build -w admin",
+    "build:pages": "node scripts/build-pages.js"
+  }
+}
